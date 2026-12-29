@@ -53,7 +53,7 @@ on the second.
 
 ## Findings
 
-Severity is judged for the point where dispatch is connected. None are fixed.
+Severity is judged for the point where dispatch is connected. The table describes the code as tested at `9dfc2f3`; see *After the fixes* below for what changed since.
 
 | ID | Severity | Finding | Suggested fix |
 |---|---|---|---|
@@ -75,6 +75,28 @@ Findings F2 to F12 from the earlier audit were not all re-tested one by one. The
 corpus and probe re-runs behaved as before (`regression/probes.txt`), and the lock
 files are identical to `main`, so the dependency advisories (F5) still apply.
 
+## After the fixes
+
+Fixes are proposed in pull request #3 (branch `fix/stage10-audit-findings`, not merged when this was written). Outputs are in `raw/after/`.
+
+| Check | Result on the fixed code |
+|---|---|
+| Project test suite | 191 passed (174 existing, 17 new) |
+| Lint, format, types, `pip check` | all pass |
+| CLI, demo and test-lab surface | 30 of 30 |
+| Gateway adversarial checks | gaps left: RP1, CK8, TT1, CP2, MN3 |
+| Audit ledger checks | gaps left: LG3, LG5, LG7 |
+| Fuzzing, 20,000 inputs | 83 allows, 0 false allows, 0 exceptions, no gaps |
+| Long hostname | 0.001 to 0.002 s |
+| Policy corpus, 91 cases | 0 false allows, 4 false denies (unchanged) |
+| Property tests | 6 passed |
+
+Fixed: F1, AF4, AF5, AF6, LM1, CP1, MN1, MN2, MN5, JK0-JK3, JK7, TT1, and the `idna` advisory.
+
+TT1 still shows as a gap in the old probe. The extra `ALLOW` it counts is an idempotent replay of the original action (one action id, one target, one unit spent), which is RP1; `t07_tt1_after.txt` shows this.
+
+Still open: RP1, CP2, CK8, MN3, LG3, LG5, LG7, F2 and F7. ADR-017 in the fix branch gives the reasons. If the audit writer keeps failing, the AF4 correction row cannot be written either. Coverage and mutation testing were not rerun on the fixed code.
+
 ## Weaknesses in the tests themselves
 
 - The 52 surviving mutants have not been individually classified. Some are likely
@@ -88,6 +110,8 @@ files are identical to `main`, so the dependency advisories (F5) still apply.
 - The dependency audit was not re-run for Stage 10.
 
 ## Recommended order of work
+
+Pull request #3 covers item 1 and the flag enforcement in item 2. Sealing each run and items 3 to 5 remain.
 
 1. Fix F1, AF4, AF5 and AF6, and add the tests.
 2. Enforce or remove `stop_on_first_scope_violation`; seal each run.
