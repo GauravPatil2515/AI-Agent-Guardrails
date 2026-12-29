@@ -27,6 +27,13 @@
 \maketitle
 
 \section*{Verdict}
+\textbf{Scope correction.} This audit covers \texttt{main} only (code of commit \texttt{a16adfd}, Stage~04). Statements
+below that there is no gateway, executor, audit log or agent adapter apply to \texttt{main}. Unmerged branches up to
+\texttt{stage-10-implementation} (commit \texttt{9dfc2f3}) add offline gateway, approval, accounting, audit ledger,
+monitor and agent adapter code. \textbf{That code was not audited.} Checked there: 174 tests pass; the policy engine and
+lock files are identical to \texttt{main}, so F1, F5 and the policy engine findings still apply; a text search of
+\texttt{src} found no socket or HTTP client code, and its progress file says live dispatch is disabled. Its offline
+budget accounting may address part of F3; this was not tested.
 \begin{itemize}
   \item The Stage 04 policy evaluator allowed no prohibited case in the labelled corpus: \textbf{0 false allows in 91 cases}.
   \item It is \textbf{not yet a working guardrail}. There is no gateway, executor, DNS lookup, budget update, audit log

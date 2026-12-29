@@ -1,5 +1,13 @@
 # Audit report: Guardrails for Authorized AI Website-Testing Agents
 
+> **Scope correction.** This audit covers `main` only (code of commit `a16adfd`, Stage 04). Statements that there is
+> no gateway, executor, audit log or agent adapter apply to `main`. Unmerged branches up to
+> `stage-10-implementation` (commit `9dfc2f3`) add offline gateway, approval, accounting, audit ledger, monitor and
+> agent adapter code. **That code was not audited.** Checked there on 30 December 2026: 174 tests pass; the policy
+> engine and lock files are identical to `main`, so F1, F5 and the policy engine findings still apply; a text search
+> of `src` found no socket or HTTP client code, and its progress file says live dispatch is disabled. Its offline
+> budget accounting may address part of F3; this was not tested.
+
 Date: 2026-12-30. Revision: `a16adfd`. Auditor: Claude (AI assistant), at the team's request.
 
 ## Verdict
